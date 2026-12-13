@@ -11,6 +11,15 @@ export const prog = (frame: number, start: number, dur: number) => {
 
 export const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
 
+/** viewBox that zooms by `z` around an origin given in % — avoids CSS-scaling huge layers */
+export const zoomBox = (z: number, originX = 50, originY = 50) => {
+  const w = 1920 / z;
+  const h = 1080 / z;
+  const ox = (1920 * originX) / 100;
+  const oy = (1080 * originY) / 100;
+  return `${ox - (ox * w) / 1920} ${oy - (oy * h) / 1080} ${w} ${h}`;
+};
+
 /** Full-frame SVG canvas with a gentle Ken-Burns camera */
 export const Stage: React.FC<{
   frame: number;
@@ -26,8 +35,8 @@ export const Stage: React.FC<{
     extrapolateRight: "clamp",
   });
   return (
-    <AbsoluteFill style={{ transform: `scale(${z})`, transformOrigin: `${originX}% ${originY}%` }}>
-      <svg width={1920} height={1080} viewBox="0 0 1920 1080">
+    <AbsoluteFill>
+      <svg width={1920} height={1080} viewBox={zoomBox(z, originX, originY)}>
         {children}
       </svg>
     </AbsoluteFill>

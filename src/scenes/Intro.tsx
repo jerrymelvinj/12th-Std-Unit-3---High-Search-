@@ -4,7 +4,7 @@ import { Clouds, Embers, ForestBand, Mountains, Sea, SharedDefs, Sky, Sun } from
 import { Archway, Campfire, Kuthuvilakku, Tent } from "../art/Ornaments";
 import { CREAM, GOLD, GOLD_SOFT } from "../art/palette";
 import { SANS, TAMIL } from "../fonts";
-import { prog } from "../components/SceneKit";
+import { prog, zoomBox } from "../components/SceneKit";
 import { SceneProps } from "./Brothers";
 
 /**
@@ -31,8 +31,8 @@ export const IntroScene: React.FC<SceneProps> = ({ duration }) => {
 
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: "50% 52%", opacity: prog(frame, 0, 24) }}>
-        <svg width={1920} height={1080} viewBox="0 0 1920 1080">
+      <AbsoluteFill style={{ opacity: prog(frame, 0, 24) }}>
+        <svg width={1920} height={1080} viewBox={zoomBox(zoom, 50, 52)}>
           <SharedDefs />
           <Sky
             id="iSky"
